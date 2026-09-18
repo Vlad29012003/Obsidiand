@@ -20,7 +20,7 @@
 
 #### ❌ Нарушение OCP
 
-```
+```python
 class PaymentProcessor:
     def pay(self, payment_type, amount):
         if payment_type == "card":
@@ -31,7 +31,7 @@ class PaymentProcessor:
 
 #### ✅ Исправление по OCP
 
-```
+```python
 from abc import ABC, abstractmethod
 
 class Payment(ABC):

@@ -16,7 +16,7 @@
 - [[Depends и Dependency Injection]]
 - [[Scoped зависимости, request scope и cleanup]]
 - [[Request-Response Lifecycle]]
-- [[Lifespan, startup, shutdown]]
+- [[Lifespan, startup, shutdown 1]]
 - [[Middleware]]
 - [[Status codes, Headers, Cookies, CORS]]
 - [[Settings, Config, .env]]

@@ -22,7 +22,7 @@ S
 
 #### ❌ Нарушение SRP
 
-```
+```python
 class Report:
     def __init__(self, data):
         self.data = data
@@ -47,7 +47,7 @@ class Report:
 
 #### ✅ Исправление по SRP
 
-```
+```python 
 class Report:
     def __init__(self, data):
         self.data = data

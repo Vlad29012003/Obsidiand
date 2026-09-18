@@ -10,12 +10,12 @@ Django предоставляет `TestClient` для тестирования H
 
 ## Основные инструменты
 
-|Класс|Описание|
-|---|---|
-|`APIClient`|HTTP-клиент для тестов|
-|`APITestCase`|`TestCase` + встроенный `self.client` как `APIClient`|
-|`APIRequestFactory`|Создаёт объекты `request` без HTTP (для тестов view в изоляции)|
-|`force_authenticate()`|Авторизация без проверки пароля|
+| Класс                  | Описание                                                        |
+| ---------------------- | --------------------------------------------------------------- |
+| `APIClient`            | HTTP-клиент для тестов                                          |
+| `APITestCase`          | `TestCase` + встроенный `self.client` как `APIClient`           |
+| `APIRequestFactory`    | Создаёт объекты `request` без HTTP (для тестов view в изоляции) |
+| `force_authenticate()` | Авторизация без проверки пароля                                 |
 
 ## Структура тестов
 

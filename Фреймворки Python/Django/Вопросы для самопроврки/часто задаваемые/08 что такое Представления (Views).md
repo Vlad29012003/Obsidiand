@@ -104,17 +104,17 @@ class ArticleDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 ### Все Generic Views
 
-|Класс|Методы|Описание|
-|---|---|---|
-|`ListAPIView`|GET|Список объектов|
-|`CreateAPIView`|POST|Создание|
-|`RetrieveAPIView`|GET|Один объект|
-|`UpdateAPIView`|PUT, PATCH|Обновление|
-|`DestroyAPIView`|DELETE|Удаление|
-|`ListCreateAPIView`|GET, POST|Список + создание|
-|`RetrieveUpdateAPIView`|GET, PUT, PATCH|Детали + обновление|
-|`RetrieveDestroyAPIView`|GET, DELETE|Детали + удаление|
-|`RetrieveUpdateDestroyAPIView`|GET, PUT, PATCH, DELETE|Полный CRUD для одного|
+| Класс                          | Методы                  | Описание               |
+| ------------------------------ | ----------------------- | ---------------------- |
+| `ListAPIView`                  | GET                     | Список объектов        |
+| `CreateAPIView`                | POST                    | Создание               |
+| `RetrieveAPIView`              | GET                     | Один объект            |
+| `UpdateAPIView`                | PUT, PATCH              | Обновление             |
+| `DestroyAPIView`               | DELETE                  | Удаление               |
+| `ListCreateAPIView`            | GET, POST               | Список + создание      |
+| `RetrieveUpdateAPIView`        | GET, PUT, PATCH         | Детали + обновление    |
+| `RetrieveDestroyAPIView`       | GET, DELETE             | Детали + удаление      |
+| `RetrieveUpdateDestroyAPIView` | GET, PUT, PATCH, DELETE | Полный CRUD для одного |
 
 ### Хуки (perform_*)
 
@@ -160,16 +160,16 @@ class ArticleViewSet(viewsets.ModelViewSet):
 
 ### Автоматические маршруты ViewSet
 
-|Метод|URL|Action|
-|---|---|---|
-|GET|`/articles/`|`list`|
-|POST|`/articles/`|`create`|
-|GET|`/articles/{pk}/`|`retrieve`|
-|PUT|`/articles/{pk}/`|`update`|
-|PATCH|`/articles/{pk}/`|`partial_update`|
-|DELETE|`/articles/{pk}/`|`destroy`|
-|POST|`/articles/{pk}/publish/`|`publish` (кастомный)|
-|GET|`/articles/popular/`|`popular` (кастомный)|
+| Метод  | URL                       | Action                |
+| ------ | ------------------------- | --------------------- |
+| GET    | `/articles/`              | `list`                |
+| POST   | `/articles/`              | `create`              |
+| GET    | `/articles/{pk}/`         | `retrieve`            |
+| PUT    | `/articles/{pk}/`         | `update`              |
+| PATCH  | `/articles/{pk}/`         | `partial_update`      |
+| DELETE | `/articles/{pk}/`         | `destroy`             |
+| POST   | `/articles/{pk}/publish/` | `publish` (кастомный) |
+| GET    | `/articles/popular/`      | `popular` (кастомный) |
 
 ### Подключение через Router
 

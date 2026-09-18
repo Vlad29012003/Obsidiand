@@ -1,0 +1,85 @@
+---
+topic: docker
+subtopic: moc
+level: middle
+status: in-progress
+date_created: 2026-07-18
+---
+
+# 🗺️ MOC — Docker
+
+Единая точка входа в раздел Docker. Порядок папок = рекомендуемый порядок изучения.
+
+## 🏗️ 01 — Architecture
+- [[Docker-Engine]] ✅
+- [[Docker-CLI]] ✅
+- [[Docker-Daemon]] ✅
+- [[Docker-API]] ✅
+- [[Architecture-Overview]] ✅
+
+## 📦 02 — Images & Layers
+- [[Images]] ✅
+- [[Layers]] ✅
+- [[OverlayFS]] ✅
+- [[Union-Filesystem]] ✅
+- [[Build-Cache]] ✅
+- [[Multi-stage-Build]] ✅
+
+## 🔧 03 — Runtime Internals
+- [[OCI]] ✅
+- [[Container-Runtime]] ✅
+- [[containerd]] ✅
+- [[runc]] ✅
+
+## 🐧 04 — Linux Kernel Mechanics
+- [[Namespaces]] ✅
+- [[PID-Namespace]] ✅
+- [[Network-Namespace]] ✅
+- [[Mount-Namespace]] ✅
+- [[IPC-Namespace]] ✅
+- [[UTS-Namespace]] ✅
+- [[User-Namespace]] ✅
+- [[Cgroups]] ✅
+
+## 💾 05 — Storage
+- [[01 Volumes]] ✅
+- [[02 Bind-Mounts]] ✅
+- [[03 tmpfs]] ✅
+- [[04 Volumes-vs-Bind-Mounts]] ✅
+
+## 🌐 06 — Networking
+- [[01 Bridge]] ⬜
+- [[02 Host]] ⬜
+- [[05 Overlay]] ⬜
+- [[03 Macvlan]] ⬜
+- [[04 Network-Drivers-Comparison]] ⬜
+
+## 📄 07 — Dockerfile
+- [[01 Dockerfile-Basics]] ⬜
+- [[02 CMD-vs-ENTRYPOINT]] ⬜
+- [[03 ENV-vs-ARG]] ⬜
+- [[04 COPY-vs-ADD]] ⬜
+- [[05 WORKDIR-USER-EXPOSE]] ⬜
+- [[06 HEALTHCHECK]] ⬜
+- [[07 Build-Context]] ⬜
+
+## 🧩 08 — Compose
+- [[01 Docker-Compose]] ⬜
+
+## 🚀 09 — Production
+- [[Security]] ⬜
+- [[Image-Optimization]] ⬜
+- [[Logging]] ⬜
+- [[03 Monitoring]] ⬜
+- [[CICD-with-Docker]] ⬜
+
+## ⚖️ 10 — Comparisons
+- [[Docker-vs-VM]] ⬜
+- [[Image-vs-Container]] ⬜
+- [[Bridge-vs-Host]] ⬜
+
+## 🎯 11 — Interview Prep
+- [[Docker-Interview-QA]] ⬜
+
+## 📋 12 — Cheatsheets
+- [[Docker-Commands]] ⬜

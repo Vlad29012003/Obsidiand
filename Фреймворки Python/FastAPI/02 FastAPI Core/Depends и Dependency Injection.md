@@ -166,8 +166,9 @@ class UserRepository:
     def __init__(self, session):
         self.session = session
 
-    async def list_users(self):
-        return await self.session.execute("SELECT * FROM users")
+    async def list_users(self):  
+		result = await self.session.execute(select(User))  
+		return result.scalars().all()
 ```
 ### 📁 service.py
 
@@ -184,7 +185,7 @@ class UserService:
 ### 📁 dependencies.py
 
 ```python
-def get_db():
+async def get_db():
     session = AsyncSession()
     try:
         yield session
@@ -208,8 +209,7 @@ def get_user_service(
 ```python
 @router.get("/users")
 async def users(
-    service: UserService = Depends(get_user_service)
-):
+    service: UserService = Depends(get_user_service)):
     return await service.get_users()
 ```
 
@@ -218,7 +218,8 @@ async def users(
 ❌ Много `get_*`  
 ❌ DI размазан по проекту  
 ❌ Application-scope (Redis, HTTP client) — вручную  
-⚠️ FastAPI знает про Service
+
+
 
 # ВАРИАНТ 2️⃣ — FastAPI + Dishka
 
@@ -229,9 +230,9 @@ class UserRepository:
     def __init__(self, session):
         self.session = session
 
-    async def list_users(self):
-        return await self.session.execute("SELECT * FROM users")
-
+    async def list_users(self):  
+		result = await self.session.execute(select(User))  
+		return result.scalars().all()
 ```
 ### 📁 service.py
 
@@ -247,7 +248,7 @@ class UserService:
 ### 📁 provider.py
 
 ```python
-from dishka import Container, provide, Scope
+from dishka import Provider, Scope, provide
 
 class AppContainer(Provider):
 
@@ -273,7 +274,6 @@ class AppContainer(Provider):
 container = AppContainer()
 
 setup_dishka(container, app)
-
 ```
 
 
@@ -282,6 +282,11 @@ setup_dishka(container, app)
 @router.get("/users")
 async def users(service: UserService):
     return await service.get_users()
+```
+
+```Markdown
+После интеграции Dishka endpoint может получать зависимости по типу 
+(через интеграционный слой), без явного `Depends(...)`.
 ```
 
 ## 🧠 Что изменилось
@@ -297,12 +302,146 @@ async def users(service: UserService):
 
 # 🔥 КЛЮЧЕВОЕ СРАВНЕНИЕ
 
-| Критерий            | FastAPI DI | Dishka  |
-| ------------------- | ---------- | ------- |
-| Простота            | ⭐⭐⭐⭐⭐      | ⭐⭐⭐     |
-| Шаблон              | ❌          | ✅       |
-| Читаемость endpoint | ⚠️         | 🔥      |
-| Central DI config   | ❌          | ✅       |
-| Application scope   | ❌          | ✅       |
-| Debug               | проще      | сложнее |
-| Порог входа         | низкий     | высокий |
+| Критерий                                   |                          FastAPI DI (`Depends`) |              Dishka |
+| ------------------------------------------ | ----------------------------------------------: | ------------------: |
+| Простота старта                            |                                           ⭐⭐⭐⭐⭐ |                 ⭐⭐⭐ |
+| Нативность для FastAPI                     |                                               ✅ | ⚠️ через интеграцию |
+| Читаемость endpoint                        |                                 ⚠️ может шуметь |      🔥 очень чисто |
+| Centralized DI config                      |                                ❌ часто размазан |     ✅ централизован |
+| Request scope                              |                                    ✅ из коробки |                   ✅ |
+| Application scope                          | ⚠️ вручную (`lifespan`, `app.state`, singleton) |         ✅ встроенно |
+| Yield / cleanup lifecycle                  |                                  ✅ очень удобно |                   ✅ |
+| Debug / traceability                       |                                           проще |             сложнее |
+| Порог входа                                |                                          низкий |             высокий |
+| Подходит для небольших API                 |                                     🔥 идеально |   ⚠️ часто overkill |
+| Подходит для большой модульной архитектуры |                           ⚠️ может разрастаться |          🔥 сильнее |
+
+**Примечание**
+
+```
+Встроенный `Depends` **не является полноценным IoC-контейнером со scope management**,  
+**но application-level зависимости в FastAPI сделать можно**, например через:
+
+- `lifespan`
+- `app.state`
+- singleton object
+- кэширование dependency (`@lru_cache`)
+- инициализацию клиента при старте приложения
+```
+
+
+# ДОПОЛНИТЕЛЬНЫЙ МАТЕРИАЛ
+
+# 1) **Depends — это не просто DI, это dependency graph**
+
+FastAPI делает не просто “подставить объект”.
+
+Он строит **граф зависимостей**:
+
+```python
+endpoint -> service -> repo -> db
+```
+
+И сам:
+- вызывает зависимости в нужном порядке
+- кеширует результат **в рамках запроса**
+- умеет cleanup для `yield`
+- объединяет подзависимости
+
+
+# 2)** Dependency cache per request**
+
+Если одна и та же dependency используется несколько раз в рамках одного запроса,  
+FastAPI по умолчанию **не создаёт её заново**, а переиспользует.
+
+```python
+def get_db():
+    ...
+
+def get_repo(db=Depends(get_db)):
+    ...
+
+def get_service(db=Depends(get_db), repo=Depends(get_repo)):
+    ...
+```
+`get_db()` внутри одного запроса обычно выполнится **один раз**.
+
+```python
+def dep():
+    print("called")
+    return object()
+
+@app.get("/demo")
+def demo(
+    a = Depends(dep),
+    b = Depends(dep, use_cache=False),
+):
+    ...
+```
+так же и отключаем его через use_cache=False
+
+
+
+# 3) **Depends — это не только сервисы, но и policy / validation / guards**
+
+Depends используется не только для сервисов, но и для:
+
+- db
+- auth
+- service
+- permissions
+- feature flags
+- rate-limiting prechecks
+- header validation
+- tenant resolution
+### Пример:
+
+```python
+def require_admin(user=Depends(get_current_user)):
+    if user.role != "admin":
+        raise HTTPException(status_code=403)
+    return user
+```
+
+
+# 4) **Когда НЕ надо делать всё через Depends**
+
+## 🚫 Антипаттерн
+
+Не стоит "заражать" весь проект `Depends`.
+
+Правильнее:
+- `Depends` живёт на уровне FastAPI adapters (router / api layer)
+- service и domain получают обычные Python-объекты через конструктор/аргументы
+- внутри бизнес-логики не должно быть зависимости от FastAPI
+
+### Правило:
+
+**Depends хорош для boundary-layer (HTTP / API layer)**  
+Но **не обязательно тащить его глубоко в domain/service**.
+
+
+# 3) “Rule of thumb: когда enough Depends, когда нужен Dishka”
+
+### Например:
+
+```Markdown
+## 🧭 Когда `Depends` достаточно
+
+Используй чистый FastAPI DI, если:
+- проект небольшой или средний
+- 1–3 уровня зависимостей
+- немного shared resources
+- команда хорошо понимает FastAPI
+- не нужен полноценный IoC-контейнер
+
+## 🧭 Когда стоит смотреть на Dishka / IoC-контейнер
+
+Рассмотри контейнер, если:
+- проект большой и модульный
+- много сервисов и провайдеров
+- нужен централизованный DI wiring
+- важны разные scope (app / request / singleton)
+- `get_*` функции начинают разрастаться
+```
+

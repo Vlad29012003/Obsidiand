@@ -1,4 +1,4 @@
-
+  
 Иными словами: **класс не должен зависеть от методов, которые он не использует**.
 
 Цель:
@@ -20,7 +20,7 @@
 
 #### ❌ Нарушение ISP
 
-```
+```python
 class Worker:
     def work(self):
         pass
@@ -46,7 +46,7 @@ class Robot(Worker):
 
 #### ✅ Исправление по ISP
 
-```
+```python
 class Workable:
     def work(self):
         pass

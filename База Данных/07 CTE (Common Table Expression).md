@@ -9,9 +9,11 @@ WITH Запрос
 
 📌 Пример обычного CTE:
 
+```sql
 `WITH recent_orders AS (
    SELECT * FROM orders WHERE created_at > now() - INTERVAL '30 days' ) 
    SELECT * FROM recent_orders WHERE total > 1000;
+```
    
 
 

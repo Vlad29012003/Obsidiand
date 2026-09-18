@@ -19,7 +19,7 @@
 
 #### ❌ Нарушение DIP
 
-```
+```python
 class MySQLDatabase:
     def connect(self):
         print("Подключение к MySQL")
@@ -37,7 +37,7 @@ class UserService:
 
 #### ✅ Исправление по DIP
 
-```
+```python
 from abc import ABC, abstractmethod
 
 # Абстракция

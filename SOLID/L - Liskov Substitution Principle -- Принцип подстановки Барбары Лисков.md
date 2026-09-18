@@ -16,7 +16,7 @@
 
 #### ❌ Нарушение LSP
 
-```
+```python
 class Bird:
     def fly(self):
         print("Птица летит")
@@ -37,7 +37,7 @@ make_bird_fly(penguin)  # ❌ Ошибка, программа ломается
 
 ✅ Исправление по LSP
 
-```
+```python
 class Bird:
     def move(self):
         pass

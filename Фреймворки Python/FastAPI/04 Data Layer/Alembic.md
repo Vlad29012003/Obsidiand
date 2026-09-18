@@ -5,7 +5,7 @@
 
 1. **Инициализация проекта**
 
-```
+```python
 alembic init alembic
 ```
 
@@ -13,27 +13,27 @@ alembic init alembic
 
 **Настройка подключения** В `alembic.ini` указываем строку подключения к БД:
 
-```
+```python
 sqlalchemy.url = sqlite:///example.db
 ```
 - или через переменные окружения.
 
 **Автогенерация миграций** Alembic умеет сравнивать текущее состояние моделей SQLAlchemy и базы:
-```
+```python
 alembic revision --autogenerate -m "create users and orders tables"
 ```
 В папке `alembic/versions/` появится файл миграции с SQL‑операциями.
 
 Применение миграций
 
-```
+```python
 alembic upgrade head
 ```
 Применяет все миграции до последней версии (`head`).
 
 
 Откат миграций
-```
+```python
 alembic downgrade -1
 ```
 Возврат на одну версию назад. Можно указать конкретный revision ID.
